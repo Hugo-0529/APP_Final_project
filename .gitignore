@@ -25,3 +25,4 @@ secret.properties
 
 # Logs
 *.log
+gradle/gradle-daemon-jvm.properties

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_forecast_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="7 天預報"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- 課堂技術：ListView（Lab6） -->
+    <ListView
+        android:id="@+id/list_forecast"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</LinearLayout>

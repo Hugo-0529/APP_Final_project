@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">天氣地圖</string>
+    <string name="hint_tap_map">點擊地圖任一位置查詢天氣</string>
+    <string name="btn_forecast">7 天預報</string>
+    <string name="btn_favorite">☆ 加入最愛</string>
+    <string name="no_favorite">還沒有最愛城市</string>
+</resources>

@@ -3,6 +3,7 @@
 在地圖上點任意一點，查該座標的即時天氣與 7 天預報。
 
 > 完整的設計、分工、時程與評分對照請看 **[PLAN.md](PLAN.md)**。
+> 給 AI agent 的工作規範見 **[AGENTS.md](AGENTS.md)**，可重用的流程在 `.agents/skills/`。
 
 ## 組員
 

@@ -43,7 +43,7 @@
 | **課堂技術 ② ListView** | **10** | `adapter/ForecastAdapter`（Lab6） | 鄧 |
 | **課堂技術 ③ SQLite** | **10** | `db/FavoriteDbHelper`（Lab11） | 鄧 |
 | （備援）課堂技術 ④ Google Map | 10 | `MapActivity`（Lab10） | Hugo |
-| **課外技術 ① Lottie** | **15** | `util/WeatherAnimHelper` + `res/raw/*.json` | 鄧 |
+| **課外技術 ① Lottie** | **15** | `util/WeatherAnimHelper` + `assets/*.json` | 鄧 |
 | **課外技術 ② Firebase FCM** | **15** | `fcm/AlertMessagingService` | Hugo |
 
 > **課堂技術做 4 個、投影片只寫 3 個。** 多出來的那一個是備援：若 Google Map 金鑰失效，仍能穩拿 30 分。
@@ -171,7 +171,7 @@ https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}
 | `feature/fcm-alert` | Hugo | AlertMessagingService、topic 訂閱 | Firebase |
 | `feature/forecast-list` | 鄧 | ForecastActivity、ForecastAdapter、item layout | ListView |
 | `feature/favorites-sqlite` | 鄧 | FavoriteDbHelper、FavoriteActivity | SQLite |
-| `feature/lottie-anim` | 鄧 | WeatherCodeMapper、WeatherAnimHelper、`res/raw/*.json` | Lottie |
+| `feature/lottie-anim` | 鄧 | WeatherCodeMapper、WeatherAnimHelper、`assets/*.json` | Lottie |
 
 ### 5.2 三條硬規則
 

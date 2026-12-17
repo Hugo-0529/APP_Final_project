@@ -21,7 +21,7 @@ public final class WeatherCodeMapper {
         return "未知";
     }
 
-    /** 回傳 res/raw 下的 Lottie 檔名（含副檔名）。 */
+    /** 回傳 assets 下的 Lottie 檔名（含副檔名）。 */
     public static String animationAsset(int weatherCode) {
         // TODO(PR04)：尚未實作
         return "sunny.json";

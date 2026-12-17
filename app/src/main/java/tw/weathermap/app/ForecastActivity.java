@@ -6,16 +6,24 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import java.util.Locale;
+
 import tw.weathermap.app.adapter.ForecastAdapter;
+import tw.weathermap.app.data.DailyForecast;
 
 /**
  * 7 天預報清單。
  *
- * PR01 只負責：版面與 Adapter 接線（尚未有資料，清單為空）。
- * TODO(PR04 / 鄧家齊)：
- *   1. 從 Intent 取得經緯度
- *   2. 呼叫 WeatherApiClient.fetch() 取得每日預報
- *   3. adapter.setData(response.daily.toForecastList())
+ * 資料來源：
+ *  - 現階段（feature/forecast-list）：先用 demoData() 產生展示資料，
+ *    讓 ListView / Adapter 的行為可以在沒有網路的情況下驗證。
+ *  - 之後（Hugo 的 feature/weather-api 合併後）：改用
+ *    new FetchWeatherTask(lat, lon, callback) 抓 Open-Meteo，
+ *    onWeatherLoaded 裡呼叫 adapter.setData(response.daily.toForecastList())。
  */
 public class ForecastActivity extends AppCompatActivity {
 
@@ -41,6 +49,34 @@ public class ForecastActivity extends AppCompatActivity {
         adapter = new ForecastAdapter(this);
         listView.setAdapter(adapter);
 
-        // TODO(PR04)：取得 (lat, lon) 的真實預報後呼叫 adapter.setData(...)
+        adapter.setData(demoData());
+
+        // TODO(feature/weather-api 合併後)：
+        //   new FetchWeatherTask(lat, lon, new FetchWeatherTask.Callback() {
+        //       @Override public void onWeatherLoaded(WeatherResponse r) {
+        //           adapter.setData(r.daily.toForecastList());
+        //       }
+        //       @Override public void onWeatherError(String msg) {
+        //           Toast.makeText(ForecastActivity.this, msg, Toast.LENGTH_LONG).show();
+        //       }
+        //   }).execute();
+        //   （lat / lon 目前未使用，留給上面的真實查詢）
+    }
+
+    /** 展示資料：從今天起 7 天，日期遞增、天氣代碼與溫度刻意取多樣值。 */
+    private List<DailyForecast> demoData() {
+        List<DailyForecast> data = new ArrayList<>();
+        int[] codes = {0, 2, 3, 61, 80, 95, 1};
+        double[] max = {24, 22, 20, 18, 19, 17, 23};
+        double[] min = {16, 15, 14, 13, 14, 12, 15};
+
+        SimpleDateFormat fmt = new SimpleDateFormat("MM/dd (E)", Locale.TAIWAN);
+        Calendar cal = Calendar.getInstance();
+        for (int i = 0; i < codes.length; i++) {
+            String date = (i == 0 ? "今天 · " : "") + fmt.format(cal.getTime());
+            data.add(new DailyForecast(date, codes[i], max[i], min[i]));
+            cal.add(Calendar.DAY_OF_MONTH, 1);
+        }
+        return data;
     }
 }

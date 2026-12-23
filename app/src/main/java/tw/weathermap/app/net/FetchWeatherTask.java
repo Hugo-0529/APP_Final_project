@@ -3,6 +3,8 @@ package tw.weathermap.app.net;
 import android.os.AsyncTask;
 
 import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.UnknownHostException;
 
 import tw.weathermap.app.data.WeatherResponse;
 
@@ -14,8 +16,9 @@ import tw.weathermap.app.data.WeatherResponse;
  * │ doInBackground → 背景；onPostExecute → 回主執行緒更新 UI │
  * └─────────────────────────────────────────────────────────┘
  *
- * ⚠ 簽章由 PR01 定案，不可更動。
- * TODO(PR02 / Hugo)：補齊 doInBackground 的錯誤處理與 onPostExecute 的 callback 分派。
+ * ⚠ 簽章已定案，不可更動。
+ * 呼叫端在重新查詢或 onDestroy 時要 cancel(true)：取消後 onPostExecute 不會執行，
+ * 舊結果就不會蓋掉新結果，也不會更新已銷毀的畫面。
  */
 @SuppressWarnings("deprecation") // AsyncTask 在 API 30 起標記 deprecated，但課堂以它教學
 public class FetchWeatherTask extends AsyncTask<Void, Void, WeatherResponse> {
@@ -42,6 +45,13 @@ public class FetchWeatherTask extends AsyncTask<Void, Void, WeatherResponse> {
     protected WeatherResponse doInBackground(Void... voids) {
         try {
             return WeatherApiClient.fetch(latitude, longitude);
+        } catch (UnknownHostException e) {
+            errorMessage = "無法連線，請檢查網路";
+            return null;
+        } catch (InterruptedIOException e) {
+            // OkHttp 逾時（SocketTimeoutException 是它的子類別）；被 cancel 時也會到這裡
+            errorMessage = "連線逾時，請再試一次";
+            return null;
         } catch (IOException e) {
             errorMessage = e.getMessage();
             return null;

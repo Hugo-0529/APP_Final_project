@@ -4,6 +4,12 @@ plugins {
     id("com.android.application")
 }
 
+// google-services.json 不進版控。有檔案才套用 plugin，
+// 沒拿到檔案的組員仍可編譯執行，只是推播停用。
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 // Google Maps 金鑰不進版控，從 local.properties 讀取（見 PLAN.md「環境設定」）
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
@@ -55,7 +61,7 @@ dependencies {
     // 課外技術：Lottie 向量動畫
     implementation("com.airbnb.android:lottie:6.6.0")
 
-    // 課外技術：Firebase Messaging —— 由 PR02 加入（需要 google-services.json）
-    // implementation(platform("com.google.firebase:firebase-bom:34.0.0"))
-    // implementation("com.google.firebase:firebase-messaging")
+    // 課外技術：Firebase Messaging（執行時需要 app/google-services.json 才會啟用）
+    implementation(platform("com.google.firebase:firebase-bom:34.0.0"))
+    implementation("com.google.firebase:firebase-messaging")
 }

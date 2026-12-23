@@ -1,0 +1,23 @@
+此資料夾的 Lottie 動畫檔（*.json）
+=====================================
+
+來源：Meteocons — https://github.com/basmilius/meteocons
+作者：Bas Milius
+授權：MIT License
+
+取用方式（npm 套件 @meteocons/lottie 的 fill 風格）：
+
+    clear-day          → sunny.json
+    partly-cloudy-day  → partly_cloudy.json
+    overcast           → overcast.json
+    fog                → fog.json
+    drizzle            → drizzle.json
+    rain               → rain.json
+    snow               → snow.json
+    thunderstorms-rain → thunder.json
+
+原檔一律未修改，僅改檔名。動畫 128×128、60 fps、每支 6 秒循環，
+八支合計約 110 KB —— 這就是 Lottie 相對「每個天氣 × 每個解析度各準備
+一組 PNG 圖組」的差距。
+
+代碼 → 動畫檔的對照在 util/WeatherCodeMapper.animationAsset()。

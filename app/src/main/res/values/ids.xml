@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 只宣告 id，不產生任何畫面元件：供 View.setTag(int, Object) 當 key 使用。 -->
+<resources>
+    <!-- WeatherAnimHelper 用來記住 LottieAnimationView 目前載入哪一支動畫 -->
+    <item name="tag_anim_asset" type="id" />
+</resources>

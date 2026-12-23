@@ -266,6 +266,7 @@ MAPS_API_KEY=<課程提供的金鑰，向組長索取>
 ## 10. 待補清單
 
 - [ ] `google-services.json`（Hugo，Firebase 專案建立後）
-- [ ] 三個正式的 Lottie 動畫（`sunny.json` / `cloudy.json` / `rain.json`，來源 lottiefiles.com）
+- [x] Lottie 動畫：八支（`sunny` / `partly_cloudy` / `overcast` / `fog` / `drizzle` / `rain` / `snow` / `thunder`），
+      來源 Meteocons（MIT），授權與對照見 `app/src/main/assets/ANIMATIONS.txt`
 - [ ] App 圖示（`res/mipmap-*`，目前用 Android 預設圖示）
 - [ ] 組別號碼 N（影片標題要用）

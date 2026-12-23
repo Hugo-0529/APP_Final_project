@@ -39,6 +39,9 @@ public class FavoriteActivity extends AppCompatActivity {
         dbHelper = new FavoriteDbHelper(this);
         tvEmpty = findViewById(R.id.tv_empty);
 
+        // 頁面自己提供返回入口，不依賴系統的 back 手勢
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+
         ListView listView = findViewById(R.id.list_favorite);
         adapter = new FavoriteAdapter(this);
         listView.setAdapter(adapter);

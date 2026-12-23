@@ -13,6 +13,8 @@
     <string name="favorite_added">已將「%s」加入最愛</string>
     <string name="favorite_add_failed">加入最愛失敗</string>
     <string name="weather_error">無法取得天氣：%s</string>
+    <string name="alert_channel_name">豪雨警報</string>
+    <string name="alert_channel_description">豪雨特報推播通知</string>
     <string name="no_favorite">還沒有最愛城市</string>
     <string name="delete_confirm">要從最愛移除「%s」嗎？</string>
     <string name="delete">移除</string>

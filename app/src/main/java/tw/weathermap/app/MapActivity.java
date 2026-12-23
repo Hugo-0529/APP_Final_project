@@ -1,15 +1,21 @@
 package tw.weathermap.app;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.airbnb.lottie.LottieAnimationView;
 import com.google.android.gms.maps.CameraUpdateFactory;
@@ -20,6 +26,7 @@ import com.google.android.gms.maps.model.MarkerOptions;
 
 import tw.weathermap.app.data.WeatherResponse;
 import tw.weathermap.app.db.FavoriteDbHelper;
+import tw.weathermap.app.fcm.AlertMessagingService;
 import tw.weathermap.app.net.FetchWeatherTask;
 import tw.weathermap.app.net.ReverseGeocodeTask;
 import tw.weathermap.app.util.WeatherAnimHelper;
@@ -63,6 +70,11 @@ public class MapActivity extends AppCompatActivity implements FetchWeatherTask.C
     /** 選取點的地名；反查完成前為 null。 */
     private String placeName;
 
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                // 拒絕也不影響其他功能，不必再打擾使用者
+            });
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -92,6 +104,11 @@ public class MapActivity extends AppCompatActivity implements FetchWeatherTask.C
         if (mapFragment != null) {
             boolean firstLaunch = savedInstanceState == null;
             mapFragment.getMapAsync(map -> onMapReady(map, firstLaunch));
+        }
+
+        AlertMessagingService.subscribe(this);
+        if (savedInstanceState == null) {
+            requestNotificationPermission();
         }
     }
 
@@ -204,5 +221,15 @@ public class MapActivity extends AppCompatActivity implements FetchWeatherTask.C
     private void cancelTasks() {
         if (weatherTask != null) weatherTask.cancel(true);
         if (geocodeTask != null) geocodeTask.cancel(true);
+    }
+
+    /** Android 13+ 要使用者同意才能顯示通知；推播未啟用時不詢問。 */
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && AlertMessagingService.isAvailable(this)
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 }

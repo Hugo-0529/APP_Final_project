@@ -287,7 +287,6 @@ MAPS_API_KEY=<課程提供的金鑰，向組長索取>
 - [ ] **Demo 影片**：YouTube，標題格式 `組別_題目`，內容須同時包含**投影片報告與程式 demo**
 - [ ] **投影片第一頁**放 GitHub 連結＋YouTube 連結（規範第 7 點）
 - [ ] **投影片上傳 7333.italkutalk.com → Final Project / Upload**（規範第 2 點，容易漏）
-- [ ] **App 圖示**（`res/mipmap-*`，目前是 Android 預設圖示）
 - [ ] 六個技術格的「程式碼片段＋詳細解釋」（見第 11 節）
 - [ ] 流程圖（需有開始→結束、判斷條件、迴圈）＋系統架構圖
 - [ ] App 功能比較表：至少 3 個其他 App，**逐格查證後再定稿**（第 1 節的表是初稿，
@@ -326,6 +325,8 @@ Hugo 的三個模組（`map-screen`、`weather-api`、`fcm-alert`）是用 AI �
 - [x] 預報頁改用真實 API 資料（不再有寫死的展示資料）
 - [x] 預報列天氣 icon、兩個子頁面返回按鈕
 - [x] 程式碼無遺留 TODO／FIXME
+- [x] App 啟動圖示：定位圖釘＋太陽，自適應圖示（`mipmap-anydpi-v26/`）＋五種密度 PNG，
+      產生腳本 `tools/generate_launcher_icons.py`
 
 ---
 

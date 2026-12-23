@@ -8,10 +8,10 @@ Android 8.0（API 26）以上的自適應圖示是 XML，見
 但 minSdk 24，Android 7.x 的機器只認 mipmap 底下的 PNG，所以這支腳本把
 「同一個設計」畫成五種密度的 PNG（方形與圓形各一份）。
 
-設計（108×108 单位空間，與 XML 版同一組座標）：
+設計（108×108 單位空間，與 XML 版同一組座標）：
   - 背景：天空漸層 #0D47A1 → #1565C0 → #42A5F5（上→下）
-  - 前景：白色定位圖釘，頭部圓心 (54,43) 半徑 21、針尖 (54,82)
-  - 圖釘頭上：琥珀色太陽（#FFB300），本體半徑 9.5，八道光芒半徑 12.5→17
+  - 前景：白色定位圖釘，頭部圓心 (54,45) 半徑 22.4、針尖 (54,86.6)
+  - 圖釘頭上：琥珀色太陽圓盤（#FFB300）半徑 15（不畫光芒，見下方說明）
 
 用法：
     python3 tools/generate_launcher_icons.py
@@ -34,10 +34,12 @@ SKY_BOTTOM = (0x42, 0xA5, 0xF5)
 AMBER = (255, 179, 0, 255)
 WHITE = (255, 255, 255, 255)
 
-PIN_CX, PIN_CY, PIN_R = 54, 43, 21     # 圖釘頭
-PIN_TIP_Y = 82                          #針尖
-SUN_R = 9.5
-RAY_INNER, RAY_OUTER, RAY_WIDTH = 12.5, 17.0, 3.2
+PIN_CX, PIN_CY, PIN_R = 54, 45, 22.4   # 圖釘頭（與 ic_launcher_foreground.xml 一致）
+PIN_TIP_Y = 86.6                        # 針尖
+SUN_R = 15.0                            # 太陽圓盤；白色留邊 7.4 單位≈3.3px @48px
+
+# 不畫光芒：桌面圖示只有 48–72px，頭部半徑 22 單位塞不下「圓盤＋間隙＋光芒＋留邊」
+# 四個都≥2px 的特徵，細光芒會和圓盤糊成一團。見 ic_launcher_foreground.xml 的註解。
 
 
 def lerp(a, b, t):
@@ -77,19 +79,6 @@ def make_foreground(size, zoom=1.0):
     # 太陽本體
     d.ellipse([p(PIN_CX - SUN_R, PIN_CY - SUN_R),
                p(PIN_CX + SUN_R, PIN_CY + SUN_R)], fill=AMBER)
-
-    # 八道光芒（圓頭）
-    w = max(1, int(round(RAY_WIDTH * k)))
-    for i in range(8):
-        a = math.radians(i * 45)
-        x1 = PIN_CX + RAY_INNER * math.cos(a)
-        y1 = PIN_CY + RAY_INNER * math.sin(a)
-        x2 = PIN_CX + RAY_OUTER * math.cos(a)
-        y2 = PIN_CY + RAY_OUTER * math.sin(a)
-        d.line([p(x1, y1), p(x2, y2)], fill=AMBER, width=w)
-        for x, y in ((x1, y1), (x2, y2)):
-            px, py = p(x, y)
-            d.ellipse([px - w / 2, py - w / 2, px + w / 2, py + w / 2], fill=AMBER)
 
     return layer
 

@@ -1,37 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 啟動圖示前景（adaptive icon 用，108×108 viewport，內容落在中央 72×72 安全區）。
-     設計：白色定位圖釘 ＋ 圖釘頭上一個太陽 =「地圖上的任一點 ＋ 該點的天氣」。
-     圖釘路徑是 Material 的 place 圖示，用 <group> 放大 3 倍並移到中央；
-     太陽直接用 108 空間的座標畫，圓心 (54,43)、半徑 21 的圖釘頭內。 -->
+<!-- 啟動圖示前景（adaptive icon 用，108×108 viewport）。
+
+     設計：白色定位圖釘 ＋ 頭部一個大琥珀色圓盤（太陽）＝「地圖上的任一點 ＋ 該點的天氣」。
+     背景是 drawable/ic_launcher_background.xml 的天空漸層。
+
+     ⚠ 為什麼太陽沒有光芒：桌面圖示實際只有 48–72px，108 單位換算下來 1 單位≈0.44–0.67px。
+     圖釘頭半徑約 22 單位，要同時塞下「圓盤＋間隙＋光芒＋白色留邊」四個特徵，每個至少
+     2px（≈4.5 單位）才不會糊，加總超過頭部半徑——數學上塞不下。8 道細光芒在 48px 下
+     只有 1.4px 寬，會和圓盤糊成一團。所以改用大圓盤（r=15，白色留邊 7.4 單位≈3.3px），
+     在任何尺寸都乾淨。舊版 PNG 由 tools/generate_launcher_icons.py 產生，參數必須一致。 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- 定位圖釘（Material place 路徑，24×24 空間） -->
+    <!-- 定位圖釘（Material place 路徑，24×24 空間）→ 頭圓心 (54,45)、半徑 22.4、針尖 (54,86.6) -->
     <group
         android:pivotX="12"
         android:pivotY="12"
-        android:scaleX="3"
-        android:scaleY="3"
+        android:scaleX="3.2"
+        android:scaleY="3.2"
         android:translationX="42dp"
-        android:translationY="40dp">
+        android:translationY="42.6dp">
         <path
             android:fillColor="#FFFFFF"
             android:pathData="M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7z" />
     </group>
 
-    <!-- 太陽本體：圓心 (54,43)、半徑 9.5 -->
+    <!-- 太陽：圓心 (54,45)、半徑 15，白色留邊 7.4 單位 -->
     <path
         android:fillColor="#FFB300"
-        android:pathData="M44.5,43a9.5,9.5 0 1,0 19,0a9.5,9.5 0 1,0 -19,0z" />
-
-    <!-- 八道光芒：半徑 12.5 → 17，圓頭線段 -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M66.5,43L71,43M62.84,51.84L66.02,55.02M54,55.5L54,60M45.16,51.84L41.98,55.02M41.5,43L37,43M45.16,34.16L41.98,30.98M54,30.5L54,26M62.84,34.16L66.02,30.98"
-        android:strokeColor="#FFB300"
-        android:strokeLineCap="round"
-        android:strokeWidth="3.2" />
+        android:pathData="M39,45a15,15 0 1,0 30,0a15,15 0 1,0 -30,0z" />
 </vector>

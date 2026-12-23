@@ -94,14 +94,15 @@ app/src/main/java/tw/weathermap/app/
 ├── fcm/AlertMessagingService.java Hugo   FCM 推播            → 課外 15 分
 ├── ForecastActivity.java          鄧     7 天預報頁
 ├── adapter/ForecastAdapter.java   鄧     BaseAdapter         → 課堂 10 分
-├── FavoriteActivity.java          鄧     最愛清單頁
+├── FavoriteActivity.java          鄧     最愛清單頁（點擊看預報／長按 AlertDialog 刪除）
+├── adapter/FavoriteAdapter.java  鄧     最愛清單 Adapter
 ├── db/FavoriteDbHelper.java       鄧     SQLite CRUD         → 課堂 10 分
 ├── util/WeatherCodeMapper.java    鄧     WMO code 對照
 ├── util/WeatherAnimHelper.java    鄧     Lottie 播放         → 課外 15 分
 └── data/*.java                   【契約】任何人都不可改欄位名稱
 ```
 
-**Java 檔 11 個**（規範要求 ≥ 組員人數 = 2，安全）。
+**Java 檔 12 個**（規範要求 ≥ 組員人數 = 2，安全）。
 
 ---
 
@@ -170,7 +171,7 @@ https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}
 | `feature/weather-api` | Hugo | WeatherApiClient（OkHttp + GSON）、FetchWeatherTask | 外部 API、AsyncTask |
 | `feature/fcm-alert` | Hugo | AlertMessagingService、topic 訂閱 | Firebase |
 | `feature/forecast-list` | 鄧 | ForecastActivity、ForecastAdapter、item layout | ListView |
-| `feature/favorites-sqlite` | 鄧 | FavoriteDbHelper、FavoriteActivity | SQLite |
+| `feature/favorites-sqlite` | 鄧 | FavoriteDbHelper CRUD、FavoriteActivity、FavoriteAdapter（長按 AlertDialog 刪除） | SQLite |
 | `feature/lottie-anim` | 鄧 | WeatherCodeMapper、WeatherAnimHelper、`assets/*.json` | Lottie |
 
 ### 5.2 三條硬規則

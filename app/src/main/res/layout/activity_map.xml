@@ -2,7 +2,8 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
     <!-- 課堂技術：Google Map（Lab10） -->
     <fragment
@@ -13,11 +14,12 @@
 
     <!-- 底部天氣卡 -->
     <LinearLayout
+        android:id="@+id/card_weather"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:layout_margin="12dp"
-        android:background="@android:color/white"
+        android:background="?attr/colorSurface"
         android:elevation="8dp"
         android:orientation="vertical"
         android:padding="16dp">
@@ -49,7 +51,7 @@
                 android:id="@+id/tv_temperature"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="-- °C"
+                android:text="@string/temperature_empty"
                 android:textSize="32sp"
                 android:textStyle="bold" />
 
@@ -73,14 +75,24 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:enabled="false"
                 android:text="@string/btn_forecast" />
 
             <Button
                 android:id="@+id/btn_favorite"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
                 android:layout_weight="1"
+                android:enabled="false"
                 android:text="@string/btn_favorite" />
         </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_favorite_list"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_favorite_list" />
     </LinearLayout>
 </FrameLayout>

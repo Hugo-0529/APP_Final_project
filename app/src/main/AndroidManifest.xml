@@ -4,6 +4,8 @@
     <!-- 網路：呼叫 Open-Meteo 天氣 API -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 推播：Android 13+ 顯示通知需要執行時授權 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- GPS：在地圖上顯示目前位置 -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -39,7 +41,7 @@
             android:name=".FavoriteActivity"
             android:exported="false" />
 
-        <!-- 課外技術：Firebase FCM 收訊服務 —— 由 PR02 加入
+        <!-- 課外技術：Firebase FCM 收訊服務 -->
         <service
             android:name=".fcm.AlertMessagingService"
             android:exported="false">
@@ -47,6 +49,13 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-        -->
+
+        <!-- App 在背景時由系統直接顯示通知，用這兩項決定頻道與圖示 -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="heavy_rain_alert" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_rain_alert" />
     </application>
 </manifest>

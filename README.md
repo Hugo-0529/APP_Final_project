@@ -29,9 +29,12 @@
    MAPS_API_KEY=<課程提供的金鑰，向組長索取>
    ```
 
-2. 用 Android Studio 開啟專案，等 Gradle Sync 完成。
+2. （推播用，可省略）把 Firebase Console 下載的 `google-services.json` 放到 `app/`（不進版控）。
+   沒有這個檔案仍可編譯執行，只是推播停用。測試推播時，在 Console 的 Messaging 對主題 `heavy_rain_alert` 發送。
 
-3. 按 Run，或命令列建置：
+3. 用 Android Studio 開啟專案，等 Gradle Sync 完成。
+
+4. 按 Run，或命令列建置：
 
    ```bash
    ./gradlew assembleDebug
@@ -42,9 +45,9 @@
 ## 目前進度
 
 - [x] 專案骨架、Gradle 設定、資料契約（POJO）
-- [ ] 地圖選點 + 天氣查詢（`feature/02-map-and-weather`）
+- [x] 地圖選點 + 天氣查詢
 - [ ] 7 天預報清單（`feature/03-forecast-list`）
 - [ ] 我的最愛（SQLite）+ Lottie 動畫（`feature/04-favorites-lottie`）
-- [ ] Firebase 推播
+- [x] Firebase 推播程式（尚待 `google-services.json` 才能啟用）
 
 各類別尚未實作的部分以 `TODO(PRxx)` 標記，用 IDE 搜尋 `TODO` 即可看到自己負責的項目。

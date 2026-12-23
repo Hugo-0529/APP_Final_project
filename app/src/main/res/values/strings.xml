@@ -4,6 +4,15 @@
     <string name="hint_tap_map">點擊地圖任一位置查詢天氣</string>
     <string name="btn_forecast">7 天預報</string>
     <string name="btn_favorite">☆ 加入最愛</string>
+    <string name="btn_favorite_added">★ 已加入</string>
+    <string name="btn_favorite_list">我的最愛</string>
+    <string name="loading">查詢中…</string>
+    <string name="load_failed">查詢失敗</string>
+    <string name="temperature_empty">-- °C</string>
+    <string name="temperature_format">%.1f °C</string>
+    <string name="favorite_added">已將「%s」加入最愛</string>
+    <string name="favorite_add_failed">加入最愛失敗</string>
+    <string name="weather_error">無法取得天氣：%s</string>
     <string name="no_favorite">還沒有最愛城市</string>
     <string name="delete_confirm">要從最愛移除「%s」嗎？</string>
     <string name="delete">移除</string>

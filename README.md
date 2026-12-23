@@ -42,7 +42,7 @@
 ## 目前進度
 
 - [x] 專案骨架、Gradle 設定、資料契約（POJO）
-- [ ] 地圖選點 + 天氣查詢（`feature/02-map-and-weather`）
+- [x] 地圖選點 + 天氣查詢
 - [ ] 7 天預報清單（`feature/03-forecast-list`）
 - [ ] 我的最愛（SQLite）+ Lottie 動畫（`feature/04-favorites-lottie`）
 - [ ] Firebase 推播

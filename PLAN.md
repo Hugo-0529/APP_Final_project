@@ -259,13 +259,14 @@ MAPS_API_KEY=<課程提供的金鑰，向組長索取>
 > 規範原文寫「合併在 Master 分支」，本專案沿用 GitHub 預設的 `main`，兩者是同一概念。
 > 投影片的分工頁會加一句「本專案主分支名為 `main`（GitHub 預設命名）」，避免評審對字面產生疑問。
 > 若日後仍想改成 `master`，必須在還沒有任何功能分支合併之前做；一旦開始合併，改名會造成所有 PR 與組員的本地 clone 失效。
-- [ ] 在 Firebase Console 建立專案（package name 填 `tw.weathermap.app`），下載 `google-services.json` 給 `feature/fcm-alert` 使用
+- [x] 在 Firebase Console 建立專案（package `tw.weathermap.app`，專案 `java-app-final-project-28e2e`），
+      `google-services.json` 放在 `app/`（已 gitignore，不進版控）
 
 ---
 
 ## 10. 待補清單
 
-- [ ] `google-services.json`（Hugo，Firebase 專案建立後）
+- [x] `google-services.json`（放 `app/`，已 gitignore；沒拿到檔案的組員仍可編譯，只是推播停用）
 - [x] Lottie 動畫：八支（`sunny` / `partly_cloudy` / `overcast` / `fog` / `drizzle` / `rain` / `snow` / `thunder`），
       來源 Meteocons（MIT），授權與對照見 `app/src/main/assets/ANIMATIONS.txt`
 - [ ] App 圖示（`res/mipmap-*`，目前用 Android 預設圖示）

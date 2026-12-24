@@ -6,7 +6,7 @@
 |---|---|
 | 組員 | 113360112 鄭世昕（組長）、113360133 鄧家齊 |
 | GitHub | <https://github.com/Hugo-0529/APP_Final_project> |
-| Demo 影片 | 待補（YouTube，標題格式「第 N 組_天氣地圖」） |
+| Demo 影片 | 待補（YouTube，標題「天氣地圖」；本次不編組別） |
 | 投影片 | 待補（同時上傳 YouTube 與 7333.italkutalk.com 的 Final Project / Upload） |
 | Android | 純 Java、minSdk 24 / targetSdk 37、`tw.weathermap.app` |
 
@@ -126,7 +126,6 @@ WeatherResponse → 主執行緒更新天氣卡與 Lottie`；預報頁與最愛�
 
 ## 尚待補充
 
-- [ ] Demo 影片（YouTube，標題「第 N 組_天氣地圖」，需包含投影片報告與程式 demo）
+- [ ] Demo 影片（YouTube，標題「天氣地圖」，需包含投影片報告與程式 demo）
 - [ ] 投影片第一頁放上 GitHub 連結與 YouTube 連結
-- [ ] 組別號碼 N
 - [ ] App 圖示（目前是 Android 預設圖示）
